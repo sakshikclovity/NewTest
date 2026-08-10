@@ -20,7 +20,11 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://github.com/${{ github.repository }}
     steps:
       - name: Deploy to dummy server
         run: |
@@ -28,3 +32,5 @@ jobs:
           echo "Connecting to the server..."
           echo "Transferring files..."
           echo "App successfully deployed!"
+      - name: Record deployment number
+        run: echo "Deployment $GITHUB_RUN_NUMBER of ${{ github.sha }}"
